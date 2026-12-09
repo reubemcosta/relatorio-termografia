@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Relatório de Análise Termográfica - Voltalia O&M</title>
-  <!-- Bibliotecas para ler PDF da FLIR e gerar Word (.docx) nativo -->
   <script src="https://cloudflare.com"></script>
   <script src="https://unpkg.com"></script>
   <script src="https://cloudflare.com"></script>
@@ -21,7 +20,6 @@
     body { background: var(--bg-page); color: #1e293b; margin: 0; padding: 18px; }
     .container { max-width: 1200px; margin: 0 auto; background: #fff; border-radius: 12px; box-shadow: 0 6px 24px rgba(15, 37, 55, 0.08); overflow: hidden; }
     
-    /* Cabeçalho Padrão Voltalia */
     .header-voltalia {
       background: #fff;
       padding: 20px 28px;
@@ -31,19 +29,19 @@
       flex-wrap: wrap;
       gap: 16px;
     }
-    .logo-box { display: flex; align-items: center; gap: 12px; }
-    .logo-text { font-size: 2rem; font-weight: 800; color: var(--voltalia-navy); letter-spacing: -0.5px; display: flex; align-items: center; }
-    .doc-meta { text-align: right; font-size: 0.85rem; color: #475569; }
-    .doc-meta strong { color: var(--voltalia-navy); }
+    .logo-box { display: flex; align-items: center; }
+    .logo-text { font-size: 2.3rem; font-weight: 800; color: var(--voltalia-navy); letter-spacing: -1px; display: flex; align-items: center; }
+    .doc-meta { text-align: right; font-size: 0.86rem; color: #475569; line-height: 1.45; }
+    .doc-meta strong { color: var(--voltalia-navy); font-size: 1rem; }
     .teal-bar { height: 10px; background: linear-gradient(90deg, var(--voltalia-teal) 0%, #00c4b3 100%); width: 100%; }
 
     .content { padding: 24px 28px; }
     .section-title {
       background: var(--voltalia-navy);
       color: #fff;
-      padding: 8px 14px;
+      padding: 9px 14px;
       border-radius: 6px;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 600;
       margin: 22px 0 12px;
       display: flex;
@@ -61,29 +59,26 @@
     input, select, textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.92rem; background: #fff; }
     textarea { resize: vertical; }
 
-    /* Área de Upload FLIR */
     .upload-zone {
       border: 2px dashed var(--voltalia-teal);
       background: #f0fdfa;
       border-radius: 8px;
       padding: 16px;
       text-align: center;
-      margin-bottom: 14px;
     }
     .upload-zone strong { color: var(--voltalia-navy); display: block; margin-bottom: 6px; }
+    .status-msg { font-size: 0.84rem; color: #0f766e; font-weight: 600; margin-top: 8px; }
 
-    /* Tabela de Pontos de Teste */
     table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
     th { background: var(--voltalia-navy); color: #fff; padding: 9px 8px; text-align: left; font-weight: 600; }
     td { border: 1px solid #cbd5e1; padding: 6px; background: #fff; vertical-align: middle; }
     td input, td select { padding: 6px 8px; font-size: 0.88rem; }
 
-    /* Cards de Fotos Térmicas */
-    .photos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-top: 12px; }
-    .photo-card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; background: #fff; }
-    .photo-card img { width: 100%; height: 180px; object-fit: contain; background: #0f172a; border-radius: 4px; }
+    .photos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; margin-top: 14px; }
+    .photo-card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; background: #f8fafc; position: relative; }
+    .photo-card img { width: 100%; height: 190px; object-fit: contain; background: #0f172a; border-radius: 4px; }
+    .photo-remove { position: absolute; top: 14px; right: 14px; background: #ef4444; color: #fff; border: none; border-radius: 4px; padding: 4px 8px; font-size: 0.75rem; cursor: pointer; }
 
-    /* Botões */
     .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0; padding: 16px; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0; }
     button { border: none; padding: 11px 18px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.92rem; transition: 0.2s; }
     .btn-teal { background: var(--voltalia-teal); color: #fff; }
@@ -94,26 +89,22 @@
     .btn-green:hover { background: #15803d; }
     .btn-danger { background: #ef4444; color: #fff; padding: 6px 10px; font-size: 0.82rem; }
     .btn-outline { background: #e2e8f0; color: #1e293b; }
-
-    .badge-status { display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 0.78rem; font-weight: 700; }
-    .st-normal { background: #dcfce7; color: #166534; }
-    .st-atencao { background: #fef9c3; color: #854d0e; }
-    .st-critico { background: #fee2e2; color: #991b1b; }
   </style>
 </head>
 <body>
 
 <div class="container">
-  <!-- Cabeçalho com Logo Voltalia em SVG -->
+  <!-- Cabeçalho Oficial Voltalia -->
   <div class="header-voltalia">
     <div class="logo-box">
       <div class="logo-text">
         v
-        <svg width="34" height="34" viewBox="0 0 100 100" style="margin: 0 2px;">
-          <path d="M50 8 C28 8 12 24 12 45 C25 35 42 32 55 38 C52 24 50 15 50 8 Z" fill="#38bdf8"/>
-          <path d="M52 10 C74 12 90 28 88 50 C76 42 62 40 52 46 C55 32 54 20 52 10 Z" fill="#0284c7"/>
-          <path d="M12 48 C10 70 26 88 48 90 C38 78 36 62 42 52 C28 54 18 51 12 48 Z" fill="#fdb913"/>
-          <path d="M88 52 C86 74 70 90 48 90 C56 78 58 64 52 54 C66 56 78 55 88 52 Z" fill="#8cc63f"/>
+        <svg id="logoVoltaliaSvg" width="38" height="38" viewBox="0 0 100 100" style="margin: 0 2px;">
+          <circle cx="50" cy="50" r="46" fill="#ffffff"/>
+          <path d="M50 6 C27 6 10 23 10 45 C24 34 42 31 55 37 C52 23 50 13 50 6 Z" fill="#67c5e8"/>
+          <path d="M53 8 C75 10 92 27 90 50 C77 41 62 39 52 45 C55 31 54 18 53 8 Z" fill="#0066b3"/>
+          <path d="M10 48 C8 71 25 90 48 92 C37 79 35 63 41 52 C27 54 17 51 10 48 Z" fill="#fdb913"/>
+          <path d="M90 53 C88 75 71 92 48 92 C57 79 59 65 53 54 C67 56 79 55 90 53 Z" fill="#8cc63f"/>
         </svg>
         ltalia
       </div>
@@ -121,13 +112,13 @@
     <div class="doc-meta">
       <div><strong>Relatório de Análise Termográfica</strong></div>
       <div>Departamento: O&M – Operação e Manutenção</div>
-      <div>Referência: O&M-OPI-018-01-BR-BR</div>
+      <div>Instrução Operacional: O&M-OPI-018-01-BR-BR</div>
     </div>
   </div>
   <div class="teal-bar"></div>
 
   <div class="content">
-    <!-- SEÇÃO 1: IDENTIFICAÇÃO E APROVAÇÕES -->
+    <!-- CAPA E APROVAÇÕES -->
     <div class="section-title">CAPA E CONTROLE DE APROVAÇÃO (PADRÃO VOLTALIA)</div>
     <div class="grid-3">
       <div>
@@ -162,16 +153,16 @@
       </div>
     </div>
 
-    <!-- SEÇÃO 2: DADOS DA INSPEÇÃO (ITENS 3 A 6) -->
+    <!-- ITENS 3 A 6 -->
     <div class="section-title">ITENS 3 A 6 – DADOS DO EQUIPAMENTO, LOCAL E ATIVIDADE</div>
     <div class="grid-3">
       <div>
         <label>3. Dados do Equipamento / Circuito</label>
-        <input type="text" id="dadosEquip" placeholder="Ex: Alimentador MT / Religador / Transformador">
+        <input type="text" id="dadosEquip" placeholder="Ex: Alimentador MT / Isoladores / Chaves Fusíveis">
       </div>
       <div>
         <label>4. Local da Inspeção</label>
-        <input type="text" id="localInsp" placeholder="Ex: Subestação / Poste 01 a 25 - VAMCRUZ">
+        <input type="text" id="localInsp" placeholder="Ex: Rede de Média Tensão - VAMCRUZ">
       </div>
       <div>
         <label>5. Geração Ativa no Momento (MW)</label>
@@ -181,29 +172,31 @@
     <label>6. Descrição da Atividade</label>
     <textarea id="descAtividade" rows="2">Inspeção termográfica preventiva realizada com termovisor FLIR T530 (S/N 79318819) nas conexões, isoladores e componentes de média tensão em operação normal.</textarea>
 
-    <!-- SEÇÃO 3: IMPORTAÇÃO DO TERMOVISOR FLIR -->
-    <div class="section-title">ITEM 7 – IMPORTAR RELATÓRIO OU FOTOS DO TERMOVISOR (FLIR T530)</div>
+    <!-- ITEM 7: IMPORTAÇÃO AUTOMÁTICA DO RELATÓRIO FLIR + FOTOS -->
+    <div class="section-title">ITEM 7 – RELATÓRIO DO TERMOVISOR (FLIR T530) E IMAGENS</div>
     <div class="grid-2">
       <div class="upload-zone">
-        <strong>Opção A: Subir PDF gerado pelo software da FLIR</strong>
-        <span style="font-size:0.82rem; color:#475569; display:block; margin-bottom:8px;">Extrai automaticamente os códigos IR_xxxxx.jpg e temperaturas Bx1, Bx2, Bx3</span>
-        <input type="file" id="pdfFlir" accept=".pdf" onchange="lerPdfFlir(event)">
+        <strong>1. Carregar PDF do Termovisor (FLIR)</strong>
+        <span style="font-size:0.82rem; color:#475569; display:block; margin-bottom:8px;">O sistema verifica o PDF, extrai as fotos térmicas de cada página e preenche a tabela com IR_xxxxx e temperaturas (Bx1, Bx2, Bx3).</span>
+        <input type="file" id="pdfFlir" accept=".pdf" onchange="processarPdfFlir(event)">
+        <div id="statusPdf" class="status-msg"></div>
       </div>
       <div class="upload-zone" style="border-color: var(--voltalia-navy); background: #f8fafc;">
-        <strong>Opção B: Adicionar Imagens Térmicas / Reais (.jpg / .png)</strong>
-        <span style="font-size:0.82rem; color:#475569; display:block; margin-bottom:8px;">Selecione várias fotos de uma vez para incluir no Item 7 do Word</span>
-        <input type="file" id="fotosFlir" accept="image/*" multiple onchange="adicionarFotos(event)">
+        <strong>2. Adicionar Fotos Extras / Reais (.jpg / .png)</strong>
+        <span style="font-size:0.82rem; color:#475569; display:block; margin-bottom:8px;">Selecione fotos adicionais (inspeção visual ou termogramas avulsos) para anexar ao Item 7.</span>
+        <input type="file" id="fotosFlir" accept="image/*" multiple onchange="adicionarFotosAvulsas(event)">
       </div>
     </div>
 
     <div id="listaFotos" class="photos-grid"></div>
 
-    <!-- SEÇÃO 4: TABELA PONTOS DE TESTE (ITEM 8) -->
+    <!-- ITEM 8: TABELA PONTOS DE TESTE -->
     <div class="section-title">
-      <span>ITEM 8 – TABELA DE PONTOS DE TESTE (EDITÁVEL)</span>
+      <span>ITEM 8 – PONTOS DE TESTE (VERIFICADOS DO TERMOVISOR E EDITÁVEIS)</span>
       <button type="button" class="btn-teal" style="padding:5px 12px; font-size:0.82rem;" onclick="adicionarLinhaTabela()">+ Adicionar Ponto</button>
     </div>
     <div style="overflow-x:auto;">
       <table id="tabelaPontos">
         <thead>
           <tr>
+            <th style="width:36%;">Equipamento / Localização</th>
