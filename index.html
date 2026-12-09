@@ -9,7 +9,8 @@
   <script src="https://cloudflare.com"></script>
   <style>
     :root {
-      --voltalia-navy: #0e2238;
+      --voltalia-navy: #152968;
+      --voltalia-dark: #0e2238;
       --voltalia-teal: #00a9b7;
       --bg-page: #eef2f6;
       --border: #cbd5e1;
@@ -17,10 +18,10 @@
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
     body { background: var(--bg-page); color: #1e293b; margin: 0; padding: 18px; }
     .container { max-width: 1240px; margin: 0 auto; background: #fff; border-radius: 12px; box-shadow: 0 6px 24px rgba(14, 34, 56, 0.08); overflow: hidden; }
-    .header-voltalia { background: #fff; padding: 20px 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .header-voltalia { background: #fff; padding: 18px 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
     .doc-meta { text-align: right; font-size: 0.86rem; color: #475569; line-height: 1.45; }
     .doc-meta strong { color: var(--voltalia-navy); font-size: 1rem; }
-    .teal-bar { height: 10px; background: linear-gradient(90deg, #5ec5cf 0%, #00a9b7 50%, #5ec5cf 100%); width: 100%; }
+    .teal-bar { height: 10px; background: linear-gradient(90deg, #6ad1db 0%, #00a9b7 50%, #6ad1db 100%); width: 100%; }
     .content { padding: 24px 28px; }
     .section-title { background: var(--voltalia-navy); color: #fff; padding: 9px 14px; border-radius: 6px; font-size: 0.96rem; font-weight: 600; margin: 22px 0 12px; display: flex; justify-content: space-between; align-items: center; }
     .section-title:first-child { margin-top: 0; }
@@ -47,28 +48,14 @@
     .btn-teal { background: var(--voltalia-teal); color: #fff; }
     .btn-teal:hover { background: #008c99; }
     .btn-navy { background: var(--voltalia-navy); color: #fff; }
-    .btn-navy:hover { background: #1e3a5f; }
+    .btn-navy:hover { background: #1e3a8a; }
     .btn-green { background: #16a34a; color: #fff; }
     .btn-green:hover { background: #15803d; }
     .btn-danger { background: #ef4444; color: #fff; padding: 6px 10px; font-size: 0.82rem; }
     .btn-outline { background: #e2e8f0; color: #1e293b; }
 
-    /* Folha de Pré-visualização Estilo Word A4 */
-    .preview-wrapper {
-      background: #cbd5e1;
-      padding: 28px 16px;
-      border-radius: 8px;
-      margin-top: 16px;
-    }
-    .a4-sheet {
-      max-width: 820px;
-      margin: 0 auto;
-      background: #fff;
-      padding: 44px 50px;
-      box-shadow: 0 8px 30px rgba(0,0,0,0.18);
-      color: #1e293b;
-      line-height: 1.5;
-    }
+    .preview-wrapper { background: #cbd5e1; padding: 28px 16px; border-radius: 8px; margin-top: 16px; }
+    .a4-sheet { max-width: 820px; margin: 0 auto; background: #fff; padding: 44px 50px; box-shadow: 0 8px 30px rgba(0,0,0,0.18); color: #1e293b; line-height: 1.5; }
     .a4-title { font-size: 1.65rem; font-weight: 700; color: var(--voltalia-navy); margin: 18px 0 6px; }
     .a4-meta { font-size: 0.9rem; color: #334155; margin-bottom: 14px; }
     .a4-h2 { font-size: 1.05rem; font-weight: 700; color: var(--voltalia-navy); margin: 22px 0 8px; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; }
@@ -76,7 +63,7 @@
     .a4-table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 0.88rem; }
     .a4-table th { background: var(--voltalia-navy); color: #fff; padding: 8px 10px; text-align: left; border: 1px solid var(--voltalia-navy); }
     .a4-table td { border: 1px solid #94a3b8; padding: 7px 10px; }
-    .a4-photo-block { text-align: center; margin: 16px 0 22px; page-break-inside: avoid; }
+    .a4-photo-block { text-align: center; margin: 16px 0 22px; }
     .a4-photo-block img { max-width: 85%; max-height: 310px; border: 1px solid #cbd5e1; }
     .a4-caption { font-size: 0.84rem; font-style: italic; color: #475569; margin-top: 6px; }
   </style>
@@ -86,33 +73,41 @@
 <div class="container">
   <div class="header-voltalia">
     <div>
-      <svg width="245" height="58" viewBox="0 0 430 100" xmlns="http://w3.org">
+      <!-- Logotipo Oficial Voltalia idêntico ao padrão corporativo -->
+      <svg width="265" height="68" viewBox="0 0 460 115" xmlns="http://w3.org">
         <defs>
-          <linearGradient id="gTopLeft" x1="0%" y1="100%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#bce4fa"/>
-            <stop offset="100%" stop-color="#4ba6dd"/>
+          <radialGradient id="globeBase" cx="45%" cy="35%" r="60%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="72%" stop-color="#eef5fa"/>
+            <stop offset="100%" stop-color="#cbdbe8"/>
+          </radialGradient>
+          <linearGradient id="dropTop" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#d7effb"/>
+            <stop offset="100%" stop-color="#56b2e5"/>
           </linearGradient>
-          <linearGradient id="gTopRight" x1="0%" y1="0%" x2="100%" y2="100%">
+          <linearGradient id="dropRight" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stop-color="#3a9ad9"/>
-            <stop offset="100%" stop-color="#0b4f8a"/>
+            <stop offset="100%" stop-color="#0b4684"/>
           </linearGradient>
-          <linearGradient id="gBotLeft" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#ffe01b"/>
+          <linearGradient id="dropLeft" x1="0%" y1="0%" x2="80%" y2="100%">
+            <stop offset="0%" stop-color="#ffe600"/>
             <stop offset="100%" stop-color="#f39200"/>
           </linearGradient>
-          <linearGradient id="gBotRight" x1="0%" y1="100%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#d4df38"/>
-            <stop offset="100%" stop-color="#6ab023"/>
+          <linearGradient id="dropBottom" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#d9e021"/>
+            <stop offset="100%" stop-color="#5ea929"/>
           </linearGradient>
         </defs>
-        <text x="6" y="76" font-family="Georgia, 'Times New Roman', serif" font-size="84" fill="#0e2238">v</text>
-        <g transform="translate(56, 22) scale(0.62)">
-          <path d="M48 4 C24 4 6 22 6 46 C22 33 41 31 53 38 C49 23 48 12 48 4 Z" fill="url(#gTopLeft)"/>
-          <path d="M52 5 C76 7 95 25 94 49 C80 39 63 38 52 45 C55 30 53 16 52 5 Z" fill="url(#gTopRight)"/>
-          <path d="M6 50 C5 74 23 94 47 95 C35 81 34 63 41 52 C26 55 15 53 6 50 Z" fill="url(#gBotLeft)"/>
-          <path d="M94 53 C92 77 74 95 50 95 C60 82 61 65 54 54 C69 57 82 56 94 53 Z" fill="url(#gBotRight)"/>
+        <text x="6" y="88" font-family="Georgia, 'Times New Roman', serif" font-size="92" fill="#152968">v</text>
+        <g transform="translate(60, 29)">
+          <circle cx="33" cy="33" r="32" fill="url(#globeBase)" stroke="#d5e3ee" stroke-width="0.8"/>
+          <path d="M33 2 C17 2 4 14 3 30 C13 21 25 20 34 25 C31 15 32 7 33 2 Z" fill="url(#dropTop)"/>
+          <path d="M36 3 C51 5 63 17 63 33 C54 25 43 24 35 29 C38 19 37 9 36 3 Z" fill="url(#dropRight)"/>
+          <path d="M3 33 C3 49 15 62 31 63 C23 53 23 41 28 34 C18 36 10 35 3 33 Z" fill="url(#dropLeft)"/>
+          <path d="M63 36 C61 52 49 63 33 63 C40 54 41 43 36 35 C46 37 55 37 63 36 Z" fill="url(#dropBottom)"/>
+          <circle cx="33" cy="33" r="7.5" fill="#ffffff"/>
         </g>
-        <text x="122" y="76" font-family="Georgia, 'Times New Roman', serif" font-size="84" letter-spacing="-1" fill="#0e2238">ltalia</text>
+        <text x="132" y="88" font-family="Georgia, 'Times New Roman', serif" font-size="92" letter-spacing="-1" fill="#152968">ltalia</text>
       </svg>
     </div>
     <div class="doc-meta">
@@ -152,11 +147,3 @@
       </div>
       <div>
         <label>Data do Relatório</label>
-        <input type="date" id="dataRelatorio" oninput="atualizarPreview()">
-      </div>
-    </div>
-
-    <div class="grid-3" style="margin-top: 8px;">
-      <div class="card">
-        <label style="margin-top:0;">Elaborado por (Nome / Função)</label>
-        <input type="text" id="elabNome" value="Reu Bem Costa" style="margin-bottom:6px;" oninput="atualizarPreview()">
