@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consolidador de Relatório Termográfico</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: #f3f5f8; color: #1f2937; margin: 0; padding: 20px; }
+    .container { max-width: 1100px; margin: 0 auto; background: #fff; padding: 28px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+    h1 { margin-top: 0; font-size: 1.5rem; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+    @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; }
+    .card h2 { margin-top: 0; font-size: 1.1rem; color: #1e40af; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin: 10px 0 4px; color: #334155; }
+    input, select, textarea { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; background: #fff; }
+    textarea { resize: vertical; }
+    .row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
+    button { border: none; padding: 11px 18px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.95rem; transition: 0.2s; }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-success { background: #059669; color: #fff; }
+    .btn-success:hover { background: #047857; }
+    .btn-secondary { background: #475569; color: #fff; }
+    .btn-secondary:hover { background: #334155; }
+    .btn-clear { background: #e2e8f0; color: #334155; }
+    .result-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 18px; }
+    .result-box h2 { margin-top: 0; font-size: 1.15rem; color: #92400e; }
+    #previewImg { max-width: 100%; max-height: 280px; margin-top: 12px; border-radius: 6px; border: 1px solid #cbd5e1; display: none; }
+    .badge { font-size: 0.78rem; color: #64748b; margin-top: 6px; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; padding: 0; }
+      .container { box-shadow: none; padding: 0; }
+      .result-box { border: none; background: #fff; padding: 0; }
+      textarea { border: none; padding: 0; font-size: 1rem; overflow: visible; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Consolidador de Inspeção Termográfica</h1>
+
+    <div class="grid no-print">
+      <!-- Lado 1: Dados da Empresa -->
+      <div class="card">
+        <h2>1. Dados do Relatório da Empresa</h2>
+        <label>Cliente / Unidade / Setor</label>
+        <input type="text" id="unidade" placeholder="Ex: Planta Industrial - Subestação 02">
+
+        <label>Equipamento / Painel / TAG</label>
+        <input type="text" id="equipamento" placeholder="Ex: QGBT-01 / Disjuntor Geral">
+
+        <div class="row">
+          <div>
+            <label>Nº OS / Relatório</label>
+            <input type="text" id="os" placeholder="Ex: OS-4589">
+          </div>
+          <div>
+            <label>Data da Inspeção</label>
+            <input type="date" id="data">
+          </div>
+          <div>
+            <label>Inspetor</label>
+            <input type="text" id="inspetor" placeholder="Seu nome">
+          </div>
+        </div>
+
+        <label>Texto ou Histórico do Relatório da Empresa</label>
+        <textarea id="textoEmpresa" rows="5" placeholder="Cole aqui as observações, histórico de manutenção ou dados do relatório padrão da empresa..."></textarea>
+      </div>
+
+      <!-- Lado 2: Dados da Termografia -->
+      <div class="card">
+        <h2>2. Dados da Termografia (Câmera / Software)</h2>
+        <div class="row">
+          <div>
+            <label>Temp. Máxima (°C)</label>
+            <input type="text" id="tempMax" placeholder="Ex: 78,4">
+          </div>
+          <div>
+            <label>Temp. Referência (°C)</label>
+            <input type="text" id="tempRef" placeholder="Ex: 34,2">
+          </div>
+          <div>
+            <label>Delta-T / ΔT (°C)</label>
+            <input type="text" id="deltaT" placeholder="Auto ou manual">
+          </div>
+        </div>
+
+        <label>Classificação / Criticidade</label>
+        <select id="criticidade">
+          <option value="Normal (Sem anomalia térmica)">Normal (Sem anomalia térmica)</option>
+          <option value="Atenção / Baixa Criticidade (Programar acompanhamento)">Atenção / Baixa Criticidade</option>
+          <option value="Alerta / Média Criticidade (Intervenção programada)">Alerta / Média Criticidade</option>
+          <option value="Crítico / Emergência (Intervenção imediata)">Crítico / Emergência</option>
+        </select>
+
+        <label>Dados Exportados do Software Térmico</label>
+        <textarea id="textoTermo" rows="4" placeholder="Cole aqui os dados brutos do laudo da câmera (emissividade, ponto quente, notas)..."></textarea>
+
+        <label>Anexar Foto Térmica (Opcional para impressão/PDF)</label>
+        <input type="file" id="fotoTermo" accept="image/*" onchange="carregarImagem(event)">
+      </div>
+    </div>
+
+    <div class="actions no-print">
+      <button class="btn-primary" onclick="gerarResumo()">Gerar Resumo Consolidado</button>
+      <button class="btn-success" onclick="copiarResumo()">Copiar Resumo Corrigido</button>
+      <button class="btn-secondary" onclick="window.print()">Salvar PDF / Imprimir</button>
+      <button class="btn-clear" onclick="limparTudo()">Limpar Campos</button>
+    </div>
+
+    <div class="result-box">
+      <h2 class="no-print">3. Resumo Final (Edite e corrija livremente antes de copiar)</h2>
+      <textarea id="resumoFinal" rows="13" placeholder="Clique em 'Gerar Resumo Consolidado' acima. Depois, faça as correções finais diretamente neste quadro..."></textarea>
+      <img id="previewImg" alt="Imagem Termográfica">
+      <p class="badge no-print">Privacidade: todos os dados são processados apenas no seu navegador e não são enviados para nenhum servidor.</p>
+    </div>
+  </div>
+
+  <script>
+    function calcularDelta() {
+      const max = parseFloat(document.getElementById('tempMax').value.replace(',', '.'));
+      const ref = parseFloat(document.getElementById('tempRef').value.replace(',', '.'));
+      const deltaCampo = document.getElementById('deltaT');
+      if (!isNaN(max) && !isNaN(ref) && !deltaCampo.value.trim()) {
+        return (max - ref).toFixed(1).replace('.', ',') + ' °C';
+      }
+      return deltaCampo.value ? deltaCampo.value + ' °C' : 'Não informado';
+    }
+
+    function gerarResumo() {
+      const unidade = document.getElementById('unidade').value || 'Não informada';
+      const equipamento = document.getElementById('equipamento').value || 'Não informado';
+      const os = document.getElementById('os').value || 'N/A';
+      const dataRaw = document.getElementById('data').value;
+      const dataFormatada = dataRaw ? dataRaw.split('-').reverse().join('/') : 'Não informada';
+      const inspetor = document.getElementById('inspetor').value || 'Não informado';
+      const tempMax = document.getElementById('tempMax').value ? document.getElementById('tempMax').value + ' °C' : 'Não informada';
+      const tempRef = document.getElementById('tempRef').value ? document.getElementById('tempRef').value + ' °C' : 'Não informada';
+      const deltaT = calcularDelta();
+      const criticidade = document.getElementById('criticidade').value;
+      const textoEmpresa = document.getElementById('textoEmpresa').value.trim();
+      const textoTermo = document.getElementById('textoTermo').value.trim();
+
+      const texto = `PARECER CONSOLIDADO DE INSPEÇÃO TERMOGRÁFICA
+============================================================
+1. IDENTIFICAÇÃO
+- Unidade / Setor: ${unidade}
+- Equipamento / TAG: ${equipamento}
+- OS / Relatório: ${os} | Data: ${dataFormatada}
+- Responsável Técnico: ${inspetor}
+
+2. MEDIÇÕES TÉRMICAS E CRITICIDADE
+- Temperatura Máxima Registrada: ${tempMax}
+- Temperatura de Referência: ${tempRef}
+- Gradiente Térmico (Delta-T): ${deltaT}
+- Status / Criticidade: ${criticidade}
+
+3. ANÁLISE CONSOLIDADA (EMPRESA + TERMOGRAFIA)
+- Contexto / Histórico Interno: ${textoEmpresa || 'Sem observações adicionais do relatório da empresa.'}
+- Constatação Termográfica: ${textoTermo || 'Sem observações adicionais do software térmico.'}
+
+4. CONCLUSÃO E RECOMENDAÇÃO TÉCNICA
+Diante dos dados levantados, o equipamento apresenta condição classificada como "${criticidade}". Recomenda-se [INSERIR AÇÃO RECOMENDADA: ex. reaperto de conexões, verificação de carga ou monitoramento periódico].`;
+
+      document.getElementById('resumoFinal').value = texto;
+    }
+
+    function copiarResumo() {
+      const area = document.getElementById('resumoFinal');
+      if (!area.value.trim()) {
+        alert('Gere ou escreva o resumo antes de copiar.');
+        return;
+      }
+      area.select();
+      navigator.clipboard.writeText(area.value);
+      alert('Resumo copiado para a área de transferência!');
+    }
+
+    function carregarImagem(event) {
+      const img = document.getElementById('previewImg');
+      const file = event.target.files[0];
+      if (file) {
+        img.src = URL.createObjectURL(file);
+        img.style.display = 'block';
+      }
+    }
+
+    function limparTudo() {
+      document.querySelectorAll('input[type="text"], input[type="date"], textarea').forEach(el => el.value = '');
+      document.getElementById('fotoTermo').value = '';
+      const img = document.getElementById('previewImg');
+      img.src = '';
+      img.style.display = 'none';
+    }
+  </script>
+</body>
+</html>
