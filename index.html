@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Relatório de Análise Termográfica - Voltalia O&M</title>
+  <title>Relatório de Análise Termográfica com IA - Voltalia O&M</title>
+  <script src="https://cloudflare.com"></script>
   <script src="https://cloudflare.com"></script>
   <script src="https://jsdelivr.net"></script>
   <script src="https://cloudflare.com"></script>
   <style>
     :root {
       --voltalia-navy: #152968;
-      --voltalia-dark: #0e2238;
       --voltalia-teal: #00a9b7;
       --bg-page: #eef2f6;
       --border: #cbd5e1;
@@ -25,6 +25,8 @@
     .content { padding: 24px 28px; }
     .section-title { background: var(--voltalia-navy); color: #fff; padding: 9px 14px; border-radius: 6px; font-size: 0.96rem; font-weight: 600; margin: 22px 0 12px; display: flex; justify-content: space-between; align-items: center; }
     .section-title:first-child { margin-top: 0; }
+    .ai-box { background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border: 1px solid #7dd3fc; border-radius: 8px; padding: 16px; margin-bottom: 18px; }
+    .ai-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     @media (max-width: 820px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
@@ -34,7 +36,7 @@
     textarea { resize: vertical; }
     .upload-zone { border: 2px dashed var(--voltalia-teal); background: #f0fdfa; border-radius: 8px; padding: 16px; text-align: center; }
     .upload-zone strong { color: var(--voltalia-navy); display: block; margin-bottom: 6px; }
-    .status-msg { font-size: 0.84rem; color: #0f766e; font-weight: 600; margin-top: 8px; }
+    .status-msg { font-size: 0.85rem; color: #0369a1; font-weight: 600; margin-top: 8px; }
     table.edit-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
     table.edit-table th { background: var(--voltalia-navy); color: #fff; padding: 9px 8px; text-align: left; font-weight: 600; }
     table.edit-table td { border: 1px solid #cbd5e1; padding: 6px; background: #fff; vertical-align: middle; }
@@ -45,6 +47,8 @@
     .photo-remove { position: absolute; top: 14px; right: 14px; background: #ef4444; color: #fff; border: none; border-radius: 4px; padding: 4px 8px; font-size: 0.75rem; cursor: pointer; }
     .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0; padding: 16px; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0; }
     button { border: none; padding: 11px 18px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.92rem; transition: 0.2s; }
+    .btn-ai { background: linear-gradient(90deg, #152968 0%, #0284c7 100%); color: #fff; font-size: 1rem; padding: 13px 22px; }
+    .btn-ai:hover { opacity: 0.92; }
     .btn-teal { background: var(--voltalia-teal); color: #fff; }
     .btn-teal:hover { background: #008c99; }
     .btn-navy { background: var(--voltalia-navy); color: #fff; }
@@ -73,7 +77,6 @@
 <div class="container">
   <div class="header-voltalia">
     <div>
-      <!-- Logotipo Oficial Voltalia idêntico ao padrão corporativo -->
       <svg width="265" height="68" viewBox="0 0 460 115" xmlns="http://w3.org">
         <defs>
           <radialGradient id="globeBase" cx="45%" cy="35%" r="60%">
@@ -111,7 +114,7 @@
       </svg>
     </div>
     <div class="doc-meta">
-      <div><strong>Relatório de Análise Termográfica</strong></div>
+      <div><strong>Relatório de Análise Termográfica com IA</strong></div>
       <div>Departamento: O&M – Operação e Manutenção</div>
       <div>Instrução Operacional: O&M-OPI-018-01-BR-BR</div>
     </div>
@@ -119,31 +122,21 @@
   <div class="teal-bar"></div>
 
   <div class="content">
-    <div class="section-title">1. ENVIAR OS DOIS ARQUIVOS WORD (.DOCX)</div>
-    <div class="grid-2">
-      <div class="upload-zone">
-        <strong>Arquivo 1: Word (.docx) que sai do Termovisor</strong>
-        <span style="font-size:0.82rem; color:#475569; display:block; margin-bottom:8px;">Extrai fotos térmicas e medições de temperatura do arquivo gerado pelo software da câmera.</span>
-        <input type="file" id="wordTermovisor" accept=".docx" onchange="lerWordTermovisor(event)">
-        <div id="statusWordTermo" class="status-msg"></div>
+    <!-- Configuração da Chave Gemini -->
+    <div class="ai-box">
+      <label style="margin-top:0; color:#0c4a6e; font-size:0.9rem;">Chave da Inteligência Artificial (Google Gemini API Key)</label>
+      <div class="ai-row">
+        <input type="password" id="geminiKey" placeholder="Cole sua chave AIza... aqui (fica salva apenas no seu navegador)" style="flex:1; min-width:260px;" onchange="salvarChaveGemini()">
+        <button type="button" class="btn-outline" onclick="alternarVisibilidadeChave()">Mostrar/Ocultar</button>
       </div>
-      <div class="upload-zone" style="border-color: var(--voltalia-navy); background: #f8fafc;">
-        <strong>Arquivo 2: Word (.docx) Padrão da Voltalia (da localização atual)</strong>
-        <span style="font-size:0.82rem; color:#475569; display:block; margin-bottom:8px;">Puxa projeto, código e textos da localização atual do documento padrão da empresa.</span>
-        <input type="file" id="wordVoltalia" accept=".docx" onchange="lerWordVoltalia(event)">
-        <div id="statusWordVoltalia" class="status-msg"></div>
+      <div style="font-size:0.78rem; color:#475569; margin-top:5px;">
+        A chave fica armazenada apenas localmente neste computador e nunca é enviada ao GitHub.
       </div>
     </div>
 
-    <div class="section-title">2. DADOS DA CAPA E APROVAÇÕES</div>
-    <div class="grid-3">
-      <div>
-        <label>Projeto / Localização</label>
-        <input type="text" id="projeto" placeholder="Ex: Rede de média de VAMCRUZ" oninput="atualizarPreview()">
-      </div>
-      <div>
-        <label>Código do Documento</label>
-        <input type="text" id="codigoDoc" value="CRP-TEM-035-01-AA-BR" oninput="atualizarPreview()">
-      </div>
-      <div>
-        <label>Data do Relatório</label>
+    <div class="section-title">1. ENVIAR OS DOIS RELATÓRIOS PARA A IA LER</div>
+    <div class="grid-2">
+      <div class="upload-zone">
+        <strong>Arquivo 1: Relatório do Termovisor (.docx ou .pdf)</strong>
+        <span style="font-size:0.82rem; color:#475569; display:block; margin-bottom:8px;">Suba o arquivo que sai do programa da câmera (extrai fotos e dados térmicos).</span>
+        <input type="file" id="arqTermovisor" accept=".docx,.pdf" onchange="carregarArquivoTermovisor(event)">
